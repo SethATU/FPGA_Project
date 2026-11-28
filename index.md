@@ -63,7 +63,7 @@ Schematic
 <img width="698" height="343" alt="image" src="https://github.com/user-attachments/assets/8da202f0-0403-4054-a7fb-e595ef4aeeba" />
   
 ### **Demonstration**
-The unmodified template simulated using claude AI  
+The unmodified template simulated using claude AI as I lost the IRL image  
 <img width="2720" height="1960" alt="image" src="https://github.com/user-attachments/assets/c51943af-2221-4b9c-8b21-cd9fe0267409" />
   
 ## **My VGA Design Edit**
@@ -74,6 +74,60 @@ I scripted this one sequence with a state machine
 The playing field is 400x480 pixels in the centre of the 640x480 screen made up of 40x40 pixels, 10 columns by 12 rows  
 Dark blue bars fill the left and right edges  
   
+### **Code Adaptation**
+I took inspiration from both examples and combined the logic of ColourStripes with the states of ColourCycle  
+First I experimented with the stripes code to get a static image of all the blocks lined up then added the ColourCycle states to make one block move  
+The module keeps the same parameters as the examples and adds a 5 bit state and a 12 bit palette of colors  
+  
+Project peramiters 
+<img width="1354" height="284" alt="image" src="https://github.com/user-attachments/assets/8cb247f9-2432-4458-819a-573a09ced113" />
+
+The state register resets to S00 and a counter counts up to COUNT_TO and wraps to 0  
+Every time it wraps the state machine moves on one step and with COUNT_TO each step lasts long enough to watch  
+
+States and Counters  
+<img width="297" height="353" alt="image" src="https://github.com/user-attachments/assets/4fad6eb6-df2f-4e57-8cb5-92c69d7a94e2" />
+
+Each block is just a set of rectangles and my first attempt wrote out every rectangle test in full inside every state  
+After a few states I was already at 400+ lines and only halfway through so I looked for a better way to create the pieces   
+The answer was a function piece() returns 1 when the current pixel is inside a rectangles x0 to x1 and y0 to y1  
+Only the (I) block changes between states because every other block is static so the static blocks are written once and only the moving blocks four coordinates change per state   
+This cut the code from about 500 lines to about 150  
+
+Function setup  
+<img width="509" height="99" alt="image" src="https://github.com/user-attachments/assets/4ee26ff1-6920-450e-a52e-a17c9b683e9f" />
+
+The static blocks are drawn with a chain of if statements where later statements override earlier ones  
+The black background is created first then the border bars then each static block and then moving block on top   
+The static blocks are tested against srow rather than row which is how the row removal works  
+
+Static Blocks  
+<img width="691" height="376" alt="image" src="https://github.com/user-attachments/assets/072eca2e-960b-4e10-98a3-56d132766244" />
+
+The moving block's position comes from a case statment block that sets x0, x1, y0 and y1 for each state and moves to the next state when count == COUNT_TO
+
+Moving Bloack  
+<img width="848" height="449" alt="image" src="https://github.com/user-attachments/assets/c4ff2920-1826-4b04-b6bf-08b83ddd4ae4" />
+
+To make the blocks fall after the line is cleared I did not need to remake any blocks 
+srow is normally the same as row but in state S18 every pixel above the cleared row looks up the color from 40 pixels higher so the whole stack is drawn one cell down
+
+Row Removal  
+<img width="282" height="107" alt="image" src="https://github.com/user-attachments/assets/844250d9-dabc-4ab9-b783-e1749bbd756f" />
+
+Lasty the 12 bit color is split into red (bits 11:8), green (7:4) and blue (3:0) and registered on the clock edge before being assigned to the output wires  
+Registering the outputs keeps the color signals changing cleanly with the clock  
+
+Color Register  
+<img width="297" height="345" alt="image" src="https://github.com/user-attachments/assets/d8f26cd2-19fa-43d2-aa47-ff566329cd90" />
+
+### **Simulation**
+
+### **Synthesis**
+Describe the synthesis & implementation outputs for your design, are there any differences to that of the original design? Guideline 1-2 short paragraphs.
+### **Demonstration**
+
+  
 Image 1  
 <img width="4000" height="3000" alt="image" src="https://github.com/user-attachments/assets/fc8e155a-93a0-4386-b95b-ce52084bb6b1" />
 
@@ -82,31 +136,3 @@ Image 2
 
 Image 3  
 <img width="4000" height="3000" alt="image" src="https://github.com/user-attachments/assets/1c4d68af-56ba-4c91-9448-7ed59e1bd4fe" />
-
-### **Code Adaptation**
-Briefly show how you changed the template code to display a different image. Demonstrate your understanding. Guideline: 1-2 short paragraphs.
-### **Simulation**
-Show how you simulated your own design. Are there any things to note? Demonstrate your understanding. Add a screenshot. Guideline: 1-2 short paragraphs.
-### **Synthesis**
-Describe the synthesis & implementation outputs for your design, are there any differences to that of the original design? Guideline 1-2 short paragraphs.
-### **Demonstration**
-If you get your own design working on the Basys3 board, take a picture! Guideline: 1-2 sentences.
-
-## **More Markdown Basics**
-This is a paragraph. Add an empty line to start a new paragraph.
-
-Font can be emphasised as *Italic* or **Bold**.
-
-Code can be highlighted by using `backticks`.
-
-Hyperlinks look like this: [GitHub Help](https://help.github.com/).
-
-A bullet list can be rendered as follows:
-- vectors
-- algorithms
-- iterators
-
-Images can be added by uploading them to the repository in a /docs/assets/images folder, and then rendering using HTML via githubusercontent.com as shown in the example below.
-
-<img src="https://raw.githubusercontent.com/melgineer/fpga-vga-verilog/main/docs/assets/images/VGAPrjSrcs.png">
-
