@@ -5,6 +5,11 @@ tags: fpga vga verilog
 categories: demo
 ---  
 
+<style>
+img { max-width: 100%; height: auto; }
+.bordered { border: 3px solid #000; box-sizing: border-box; }
+</style>
+
 For my FPGA project I built a looping snippet of Tetris that runs on a Basys3 board and displays over VGA  
 A cyan (I) block slides across the top, rotates then drops down into a gap, completes a line and the line is cleared so the blocks above fall down one row  
 This was my first time working with Verilog, so there was a lot of trial and error before the final project worked 
