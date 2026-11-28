@@ -122,11 +122,29 @@ Color Register
 <img width="297" height="345" alt="image" src="https://github.com/user-attachments/assets/d8f26cd2-19fa-43d2-aa47-ff566329cd90" />
 
 ### **Simulation**
+I didn't save a simulation waveform for my design so I don't have a simulation image to show here  
+However a simulation would use the Testbench and it would be used to check that the state machine steps through S00 to S18 order and then goes back to S00 and that the moving blocks position changes at each step  
+Instead I tested my design by running it straight on the board  
+There are no buttons and the animation plays by itself so the state machine can be watched working on the monitor  
+The photo below is a real photo of the board and shows the completed row flashing white which is state S16 so the state machine has stepped through all the states before it  
+
+State 16  
+<img width="4000" height="3000" alt="Tetris2" src="https://github.com/user-attachments/assets/f63248b1-c98c-498e-99ef-622dc51796ef" />
 
 ### **Synthesis**
-Describe the synthesis & implementation outputs for your design, are there any differences to that of the original design? Guideline 1-2 short paragraphs.
-### **Demonstration**
+Synthesis completed and implementation completed and wrote the bitstream  
+The schematic is far busier than the templates because every piece() call becomes a set of comparators and the color selection becomes a long chain of multiplexers and there are extra registers for the state and the counter
 
+Code Schematic  
+<img width="938" height="292" alt="image" src="https://github.com/user-attachments/assets/05a4db2f-4878-46d4-bf2b-64a363a9ac55" />
+
+Even so the device view shows the design only uses a small corner of the Artix 7
+
+Ilabirated Design  
+<img width="382" height="501" alt="image" src="https://github.com/user-attachments/assets/c28b6202-7b3e-43c6-8130-10f40939345e" />
+
+### **Demonstration**
+The finished design running on the Board shows the (I) block coming down the right hand column then the completed line flashing white and then the line cleared with the stack dropped down one row  
   
 Image 1  
 <img width="4000" height="3000" alt="image" src="https://github.com/user-attachments/assets/fc8e155a-93a0-4386-b95b-ce52084bb6b1" />
