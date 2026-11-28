@@ -121,6 +121,16 @@ Registering the outputs keeps the color signals changing cleanly with the clock
 Color Register  
 <img width="297" height="345" alt="image" src="https://github.com/user-attachments/assets/d8f26cd2-19fa-43d2-aa47-ff566329cd90" />
 
+Bellow is snippit on the static version 1 of the project and the first State version2 of the project 
+
+ProjectFile V1  
+<img width="626" height="457" alt="image" src="https://github.com/user-attachments/assets/f20292dc-e507-49fc-9ff7-7839295e80ed" />
+
+ProjectFile V2  
+<img width="698" height="172" alt="image" src="https://github.com/user-attachments/assets/2caaabe1-9175-4bee-b829-11f65a24e1c1" />
+<img width="711" height="611" alt="image" src="https://github.com/user-attachments/assets/e058aaa3-5e00-4770-b58d-067d8c40c199" />
+<img width="678" height="135" alt="image" src="https://github.com/user-attachments/assets/1309466a-83f3-4aad-855c-11bdd48e6073" />
+
 ### **Simulation**
 I didn't save a simulation waveform for my design so I don't have a simulation image to show here  
 However a simulation would use the Testbench and it would be used to check that the state machine steps through S00 to S18 order and then goes back to S00 and that the moving blocks position changes at each step  
