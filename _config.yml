@@ -1,9 +1,9 @@
 # Site settings
 title: System-on-Chip Design & Verification
 author:
-  name: Michelle Lynch
-  email: your-email@domain.com
-description: "A blog."
+  name: Seth Butler
+  email: g00467621@atu.ie
+description: "FPGA and Verilog project from my System on Chip Design & Verification course."
 
 # Build settings
 remote_theme: jekyll/minima
