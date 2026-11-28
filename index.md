@@ -7,7 +7,6 @@ categories: demo
 
 <style>
 img { max-width: 100%; height: auto; }
-.bordered { border: 3px solid #000; box-sizing: border-box; }
 </style>
 
 For my FPGA project I built a looping snippet of Tetris that runs on a Basys3 board and displays over VGA  
