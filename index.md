@@ -48,14 +48,41 @@ ColourStripes Example
 <img width="540" height="559" alt="image" src="https://github.com/user-attachments/assets/25054a61-544a-48e8-880e-c8910add1f4b" />
 
 ### **Simulation**
-Explain the simulation process. Reference any important details, include a well-selected screenshot of the simulation. Guideline: 1/2 short paragraphs.
+Before putting the design on the board I tested it on the computer using the Vivado Simulator  
+The Testbench is a small file that acts like a fake board it creates a clock signal, reset and then lets VGASync and ColourStripes run so their signals can be watched changing over time  
+What the simulation checks is that the VGA signals behave the way a monitor expects  
+The column counter counts across the screen one pixel at a time and when it reaches the end of a line the row counter goes up by one like a monitor drawing the picture line by line  
+The sync signals pulse at regular times and the colour outputs change at each stripe boarder which is every 80 pixels across  
+  
 ### **Synthesis**
-Describe the synthesis and implementation processes. Consider including 1/2 useful screenshot(s). Guideline: 1/2 short paragraphs.
-### **Demonstration**
-Perhaps add a picture of your demo. Guideline: 1/2 sentences.
+Synthesis turns the Verilog into a netlist of FPGA primitives implementation then routes that netlist on the Artix-7, and then a bitstream is written to program the board  
+The schematic below shows the top level structure of the design the clocking wizard at the top left  
+VGASync and the colour module as the two large blocks and the sync outputs and 4 bit red, green and blue outputs on the right  
 
+Schematic  
+<img width="698" height="343" alt="image" src="https://github.com/user-attachments/assets/8da202f0-0403-4054-a7fb-e595ef4aeeba" />
+  
+### **Demonstration**
+The unmodified template simulated using claude AI  
+<img width="2720" height="1960" alt="image" src="https://github.com/user-attachments/assets/c51943af-2221-4b9c-8b21-cd9fe0267409" />
+  
 ## **My VGA Design Edit**
-Introduce your own design idea. Consider how complex/achievabble this might be or otherwise. Reference any research you do online (use hyperlinks).
+For my own design I wanted to do more than change a few stripe colours so I decided to recreate a small moving snippet of Tetris  
+A cyan (I) block moves across the top of the board, rotates and then drops down the right side into the gap that completes a row  
+The completed row flashes white is then cleared and every block above it falls down one row and then the animation loops  
+I scripted this one sequence with a state machine  
+The playing field is 400x480 pixels in the centre of the 640x480 screen made up of 40x40 pixels, 10 columns by 12 rows  
+Dark blue bars fill the left and right edges  
+  
+Image 1  
+<img width="4000" height="3000" alt="image" src="https://github.com/user-attachments/assets/fc8e155a-93a0-4386-b95b-ce52084bb6b1" />
+
+Image 2  
+<img width="4000" height="3000" alt="Tetris2" src="https://github.com/user-attachments/assets/f63248b1-c98c-498e-99ef-622dc51796ef" />
+
+Image 3  
+<img width="4000" height="3000" alt="image" src="https://github.com/user-attachments/assets/1c4d68af-56ba-4c91-9448-7ed59e1bd4fe" />
+
 ### **Code Adaptation**
 Briefly show how you changed the template code to display a different image. Demonstrate your understanding. Guideline: 1-2 short paragraphs.
 ### **Simulation**
